@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Plugin Name: ChartDoon
  * Description: Responsive, interactive time-series charts with Gutenberg block and shortcode.
@@ -28,6 +29,7 @@ require_once CHARTDOON_PLUGIN_PATH . 'includes/helpers.php';
 require_once CHARTDOON_PLUGIN_PATH . 'includes/class-chartdoon-frontend.php';
 require_once CHARTDOON_PLUGIN_PATH . 'includes/class-chartdoon-admin.php';
 require_once CHARTDOON_PLUGIN_PATH . 'includes/class-chartdoon-settings.php';
+require_once CHARTDOON_PLUGIN_PATH . 'includes/class-chartdoon-datasets.php';
 
 // Include JDF library for Persian dates only if not already loaded by another plugin
 if (!function_exists('jdate') && file_exists(CHARTDOON_PLUGIN_PATH . 'includes/libraries/jdf/jdf.php')) {
@@ -35,12 +37,9 @@ if (!function_exists('jdate') && file_exists(CHARTDOON_PLUGIN_PATH . 'includes/l
 }
 
 // Activation hook
-register_activation_hook(__FILE__, 'chartdoon_activate');
-
-function chartdoon_activate()
-{
-    $plugin = new ChartDoon();
-}
+register_activation_hook(__FILE__, function () {
+    flush_rewrite_rules();
+});
 
 class ChartDoon
 {
@@ -55,25 +54,23 @@ class ChartDoon
 
     private function init_hooks()
     {
-        add_action('init', array($this, 'init'), 10);
-        register_activation_hook(__FILE__, array($this, 'activate'));
-        register_deactivation_hook(__FILE__, array($this, 'deactivate'));
-    }
-
-    public function init()
-    {
-
-        // Initialize frontend assets handler
+        // Initialize immediately
         if (class_exists('ChartDoon_Frontend')) {
             new ChartDoon_Frontend();
         }
 
+        // Initialize datasets CPT/meta
+        if (class_exists('ChartDoon_Datasets')) {
+            new ChartDoon_Datasets();
+        }
 
-        // Initialize admin (registers menus) only in dashboard
+        // Admin only
         if (is_admin() && class_exists('ChartDoon_Admin')) {
             $this->chartdoon_admin = new ChartDoon_Admin();
         }
 
+        add_action('activate_plugin', array($this, 'activate'));
+        add_action('deactivate_plugin', array($this, 'deactivate'));
     }
 
     public function activate()
@@ -86,7 +83,6 @@ class ChartDoon
     {
         flush_rewrite_rules();
     }
-
 }
 // Initialize the plugin
 new ChartDoon();

@@ -98,6 +98,7 @@ class ChartDoon_Admin
             <nav class="wbdn-tab-wrapper">
                 <a href="?page=chartdoon-admin&tab=dashboard" class="wbdn-tab-nav-btn <?php echo $current_tab === 'dashboard' ? 'active' : ''; ?>">اسم تب</a>
                 <a href="?page=chartdoon-admin&tab=settings" class="wbdn-tab-nav-btn <?php echo $current_tab === 'settings' ? 'active' : ''; ?>">تنظیمات</a>
+                <a href="?page=chartdoon-admin&tab=datasets" class="wbdn-tab-nav-btn <?php echo $current_tab === 'datasets' ? 'active' : ''; ?>">نمودارها</a>
             </nav>
             <div class="tab-content">
                 <?php
@@ -107,6 +108,9 @@ class ChartDoon_Admin
                         break;
                     case 'settings':
                         $this->render_settings_tab();
+                        break;
+                    case 'datasets':
+                        $this->render_datasets_tab();
                         break;
                     default:
                         $this->render_dashboard_tab();
@@ -148,6 +152,14 @@ class ChartDoon_Admin
     public function render_settings_tab()
     {
         include_once CHARTDOON_PLUGIN_PATH . 'admin/views/admin-settings.php';
+    }
+
+    /**
+     * Render datasets tab
+     */
+    public function render_datasets_tab()
+    {
+        include_once CHARTDOON_PLUGIN_PATH . 'admin/views/admin-datasets.php';
     }
 
 

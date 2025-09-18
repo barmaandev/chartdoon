@@ -55,5 +55,21 @@ class ChartDoon_Admin_Assets
             'nonce' => wp_create_nonce('chartdoon_nonce'),
             'export_nonce' => wp_create_nonce('chartdoon_export')
         ));
+
+        // Datasets editor script (only on our admin page)
+        if (isset($_GET['page']) && $_GET['page'] === 'chartdoon-admin' && isset($_GET['tab']) && $_GET['tab'] === 'datasets') {
+            wp_enqueue_script(
+                'chartdoon-datasets',
+                CHARTDOON_PLUGIN_URL . 'admin/js/datasets.js',
+                array('jquery', 'wp-api-fetch'),
+                CHARTDOON_VERSION . '.1',
+                true
+            );
+
+            wp_localize_script('chartdoon-datasets', 'chartdoonDatasets', array(
+                'restUrl' => esc_url_raw(rest_url('wp/v2/chartdoon_dataset')),
+                'nonce' => wp_create_nonce('wp_rest')
+            ));
+        }
     }
 }

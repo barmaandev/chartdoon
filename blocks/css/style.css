@@ -1,0 +1,36 @@
+.chartdoon-block {
+    margin: 20px 0;
+}
+
+.chartdoon-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.chartdoon-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+}
+
+.chartdoon-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.chartdoon-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chartdoon-table {
+        font-size: 14px;
+    }
+    
+    .chartdoon-table td {
+        padding: 8px;
+    }
+}

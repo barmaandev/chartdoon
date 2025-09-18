@@ -1,0 +1,54 @@
+.chartdoon-block-editor {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.chartdoon-block-editor h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #1e1e1e;
+}
+
+.chartdoon-editor-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.chartdoon-editor-table td {
+    padding: 5px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.chartdoon-editor-table .components-text-control__input {
+    width: 100%;
+    min-width: 80px;
+    border: none;
+    padding: 5px;
+    font-size: 13px;
+}
+
+.chartdoon-editor-table .components-text-control__input:focus {
+    box-shadow: 0 0 0 1px #007cba;
+    outline: none;
+}
+
+/* Inspector Controls Styling */
+.components-panel__body .components-button {
+    margin-bottom: 10px;
+}
+
+.components-panel__body h4 {
+    margin: 15px 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.components-panel__body hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
